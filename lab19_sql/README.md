@@ -56,7 +56,8 @@ lab19_sql/
   data-gemini/    dataset Gemini
   data-openrouter/ dataset OpenRouter
 tests/
-  test_sql_lab.py test environment, verifier và generator
+  test_sql_lab.py  test environment, verifier và Gemini
+  test_openrouter.py  15 test giả lập riêng cho OpenRouter
 ```
 
 ## 3. Cách chạy
@@ -71,14 +72,14 @@ python -m venv .venv
 Sau đó chạy test và generator trong cùng cửa sổ PowerShell:
 
 ```powershell
-python -m unittest tests.test_sql_lab -v
+python -m unittest discover -s tests -v
 python -m lab19_sql.generate --tasks 10 --attempts 5 --pass-rate 0.6 --seed 19 --output lab19_sql/data
 ```
 
 Nếu PowerShell chặn script kích hoạt, không cần đổi execution policy; gọi Python trong virtual environment trực tiếp:
 
 ```powershell
-.\.venv\Scripts\python.exe -m unittest tests.test_sql_lab -v
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
 Đổi `--tasks`, `--attempts`, `--pass-rate` và `--seed` để tái tạo dataset.

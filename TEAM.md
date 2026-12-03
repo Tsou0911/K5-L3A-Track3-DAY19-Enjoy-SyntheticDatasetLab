@@ -35,7 +35,7 @@ Mỗi thành viên tự viết một mục bên dưới (chép mẫu, đổi ti�
 
 ### Phần việc phụ trách
 
-Phụ trách cả hai phần: environment/verifier trong `lab19_sql/environment.py` và `lab19_sql/verifier.py`; sinh, chấm, lọc dataset trong `lab19_sql/generate.py`; kiểm thử trong `tests/test_sql_lab.py`.
+Phụ trách cả hai phần: environment/verifier trong `lab19_sql/environment.py` và `lab19_sql/verifier.py`; sinh, chấm, lọc dataset trong `lab19_sql/generate.py`; kiểm thử trong `tests/test_sql_lab.py` và `tests/test_openrouter.py`.
 
 ### Đóng góp cụ thể
 
@@ -45,4 +45,4 @@ Dataset mock gồm 50 lượt (10 task × 5 lượt): 29 PASS được giữ tro
 
 ### Bằng chứng
 
-Chạy `python -m unittest tests.test_sql_lab -v` để chạy 15 test. Tái tạo dataset mock bằng `python -m lab19_sql.generate --tasks 10 --attempts 5 --pass-rate 0.6 --seed 19 --output lab19_sql/data`. Các lượt OpenRouter đã chạy với model `nvidia/nemotron-3-ultra-550b-a55b:free`; cần tự cung cấp `OPENROUTER_API_KEY` trong file `.env` để chạy lại. Kết quả model có thể thay đổi giữa các lần gọi.
+Chạy `python -m unittest discover -s tests -v` để chạy 30 test, trong đó có 15 test giả lập riêng cho OpenRouter. Tái tạo dataset mock bằng `python -m lab19_sql.generate --tasks 10 --attempts 5 --pass-rate 0.6 --seed 19 --output lab19_sql/data`. Các lượt OpenRouter đã chạy với model `nvidia/nemotron-3-ultra-550b-a55b:free`; cần tự cung cấp `OPENROUTER_API_KEY` trong file `.env` để chạy lại. Kết quả model có thể thay đổi giữa các lần gọi.
